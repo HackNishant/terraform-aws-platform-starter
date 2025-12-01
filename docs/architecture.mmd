@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph Internet
+    Users([Users / Browser])
+  end
+
+  subgraph AWS["AWS Account — Region"]
+    subgraph VPC["VPC (10.0.0.0/16)"]
+      IGW[Internet Gateway]
+      subgraph PublicTier["Public tier"]
+        RT[Public route table<br/>0.0.0.0/0 → IGW]
+        SN1[Public subnet AZ-a]
+        SN2[Public subnet AZ-b]
+        SG[Security group<br/>22 + optional 80]
+        EC2[EC2 Amazon Linux 2023<br/>nginx demo]
+      end
+    end
+  end
+
+  Users -->|HTTP / SSH| IGW
+  IGW --> SN1
+  IGW --> SN2
+  SN1 --> EC2
+  RT --- SN1
+  RT --- SN2
+  SG --- EC2
