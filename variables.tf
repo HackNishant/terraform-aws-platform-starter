@@ -49,3 +49,8 @@ variable "enable_http_from_internet" {
   type        = bool
   default     = true
 }
+variable "root_volume_size" {
+  description = "Root volume size for EC2"
+  type        = number
+  default     = 30
+}

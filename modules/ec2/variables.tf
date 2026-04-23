@@ -17,3 +17,8 @@ variable "subnet_id" {
 variable "security_group_ids" {
   type = list(string)
 }
+variable "root_volume_size" {
+  description = "Root volume size in GB"
+  type        = number
+  default     = 30
+}

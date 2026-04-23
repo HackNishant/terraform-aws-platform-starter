@@ -47,6 +47,7 @@ module "ec2" {
   project_name   = var.project_name
   environment    = var.environment
   instance_type  = var.instance_type
+  root_volume_size = var.root_volume_size 
   subnet_id      = module.subnets.public_subnet_ids[0]
   security_group_ids = [
     module.security_groups.instance_security_group_id,
